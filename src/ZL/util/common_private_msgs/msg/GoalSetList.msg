@@ -1,0 +1,1 @@
+common_private_msgs/GoalSet[] target_list

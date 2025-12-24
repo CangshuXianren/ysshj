@@ -1,0 +1,5 @@
+<launch>
+
+    <node name="task_priority_manager" pkg="fkie_node_manager_daemon" type="test_task_priority_manager.py" output="screen" />
+    
+</launch>

@@ -1,0 +1,25 @@
+<launch>
+  <arg name="pad_mode" default="true"/>
+  <arg name="pad_topic" default="/pad_topic"/>
+  <arg name="pad_topic_pause" default="/pad_topic_pause"/>
+  <arg name="image_topic_sub" default="/ant01/camera/infra1/image_rect_raw"/>
+  <arg name="detection_topic_pub" default="/yolov8/detections"/>
+  <arg name="detection_bbox_pub" default="/yolov8/detections_image"/>
+  <arg name="trtFile_path" default="${CMAKE_CURRENT_SOURCE_DIR}/engine/yolov8.engine"/>
+  <arg name="scorethreshold" default="0.85f"/>
+  <arg name="costthreshold" default="100.0f"/>
+  <arg name="Frame_loss_interval" default="70"/>
+
+  <node pkg="yolov8_bytetrack" type="yolov8_bytetrack_node" name="yolov8_bytetrack_node" output="screen">
+  <param name="pad_mode" value="$(arg pad_mode)"/>
+  <param name="pad_topic" value="$(arg pad_topic)"/>
+  <param name="pad_topic_pause" value="$(arg pad_topic_pause)"/>
+  <param name="image_topic_sub" value="$(arg image_topic_sub)" />
+  <param name="detection_topic_pub"  value="$(arg detection_topic_pub)" />
+  <param name="detection_bbox_pub"  value="$(arg detection_bbox_pub)" />
+  <param name="trtFile_path"  value="$(arg trtFile_path)" />
+  <param name="scorethreshold"  value="$(arg scorethreshold)" />
+  <param name="costthreshold"  value="$(arg costthreshold)" />
+  <param name="Frame_loss_interval"  value="$(arg Frame_loss_interval)"/>
+  </node>
+</launch>

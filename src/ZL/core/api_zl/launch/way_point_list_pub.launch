@@ -1,0 +1,16 @@
+<launch>
+  <arg name="namespace" default="ant01"/>
+  <arg name="distance_thrs" default="0.5"/>
+
+
+    <node pkg="path_follower_zl" type="waypointPub" name="waypointPub" output="screen" required="true">
+      <!-- <param name="use_sim_time" value="true"/> -->
+      <param name="namespace" value="$(arg namespace)" />
+      <param name="distance_thrs" value="$(arg distance_thrs)" />
+
+    </node>
+
+
+  <!-- <node launch-prefix="nice" pkg="rviz" type="rviz" name="rvizGA" args="-d $(find frontier_space)/config/exp.rviz" respawn="true"/> -->
+
+</launch>

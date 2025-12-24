@@ -1,0 +1,6 @@
+<launch>
+
+    <node name="node_ros_python_pub" pkg="demo_py" type="pub.py" output="screen" />
+    <node name="node_ros_cpp_sub" pkg="demo_cpp" type="sub" output="screen" />
+
+</launch>

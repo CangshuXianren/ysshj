@@ -1,0 +1,7 @@
+<launch>
+
+    <node name="node_ros" pkg="demo_py" type="pub.py" output="screen" />
+    <node name="node_native" pkg="demo_py" type="test_prog_native.py" args="$(find demo_py)/scripts/demo" output="screen" />
+    <node name="node_docker" pkg="demo_py" type="test_docker_3.py" output="screen" />
+
+</launch>

@@ -1,0 +1,75 @@
+pointcloud_object_tracker:
+  # rostopic name
+  point_cloud_topic:  "/cloud_registered"
+  robot_odom_topic: "/Odometry"
+  #detection_bboxes_topic: "/april_tag/bboxes_pub"
+  detection_bboxes_topic: "/yolov5/detections"
+  gimbal_state_topic:  "/gimbal_state"
+  mocap_odom_topic: "/vrpn_client_node/hw_person1/pose"
+
+  cluster_object_point_cloud_topic:  "/cluster_object_point_cloud"
+  without_object_point_cloud_topic:  "/without_object_point_cloud"
+  searchbox_object_point_cloud_topic: "/searchbox_object_point_cloud"
+  cluster_object_odom_topic: "/cluster_object_odom"
+  visual_object_odom_pub_topic:  "/visual_object_odom"
+  ekf_object_odom_topic: "/ekf_object_odom"
+  search_box_topic: "/search_bbox"
+  search_box1_topic: "/search_bbox1"
+  world_frame: "world"
+  lidar_frame: "lidar"
+
+  # debug
+  debug_flag: false
+  tf_pub_flag: true
+  
+  random_factor: 1
+  visual2pc_odom_diff_thr: 1.5
+
+  # cluster parameter
+  cluster_tolerance:  0.1
+  cluster_min_size:   20
+  cluster_max_size:   5000
+
+  # for mocap
+  # person param
+  object_length: 2
+  object_left: 0.75
+  object_right: 1.0
+  object_width_front: 1.0
+  object_width_behind: 1.0
+  object_height_high: 0.1
+  object_height_low: 1.80
+
+  # # car param
+  # object_length: 1.5
+  # object_left: 1.0
+  # object_right: 0.5
+  # object_width_front: 0.75
+  # object_width_behind: 0.75
+  # object_height_high: 0.5
+  # object_height_low: 0.6
+  # object_length: 2
+  # object_width_front: 0.8
+  # object_width_behind: 1.5
+  # object_height_high: 1.2
+  # object_height_low: 1.2
+
+  p_gimbal2lidar: [0.15, 0, 0.2]
+  p_mocap2world: [9.10621484375, -0.5064924926757813, 0]
+
+
+camera:
+  cam_fx: 348.3261554937729
+  cam_fy: 348.48266557660344
+  cam_cx: 332.1073006917316
+  cam_cy: 239.94228108716936
+
+ekf:
+  ekf_pred_times_thr: 200
+  ekf_frequence:  100
+
+  p_noise_prediction: 0.1
+  v_noise_prediction: 0.5
+  noise_observation:  0.01
+  p_prior_var:  0.1
+  v_prior_var:  5.0

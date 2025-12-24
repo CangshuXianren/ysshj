@@ -1,0 +1,112 @@
+pointcloud_object_tracker:
+  # rostopic name
+  # point_cloud_topic:  "/ant01/cloud_registered"
+  # robot_odom_topic: "/ant01/ekf/ekf_odom"
+
+  point_cloud_topic:  "/ant01/registered_scan"
+  robot_odom_topic: "/ant01/state_estimation"
+
+  # robot_odom_topic: "/Odometry"
+  detection_bboxes_topic: "/yolov8/detections"
+  gimbal_state_topic:  "/gimbal_state"
+  mocap_odom_topic: "/vrpn_client_node/hw_person2/pose"
+  mocap_lidar_odom_topic: "/vrpn_client_node/bm_car/pose"
+
+  cluster_object_point_cloud_topic:  "/cluster_object_point_cloud"
+  without_object_point_cloud_topic:  "/without_object_point_cloud"
+  searchbox1_object_point_cloud_topic: "/searchbox1_object_point_cloud"
+  searchbox2_object_point_cloud_topic: "/searchbox2_object_point_cloud"
+  cluster_object_odom_topic: "/cluster_object_odom"
+  visual_object_odom_pub_topic:  "/visual_object_odom"
+  ekf_object_odom_topic: "/ekf_object_odom"
+  search_box_topic: "/search_bbox"
+  search_box1_topic: "/search_bbox1"
+  waypoints_topic: "/ant01/way_point"
+  # world_frame: "world"
+  world_frame: "map"
+  lidar_frame: "camera_init"
+
+  # debug
+  debug_flag: false
+  tf_pub_flag: false
+  
+  random_factor: 1
+  visual2pc_odom_diff_thr: 10 #1.5
+
+  # cluster parameter
+  cluster_tolerance:  0.05
+  cluster_min_size:   5
+  cluster_max_size:   2000
+
+  # person param
+  object_length: 2
+  object_left: 1
+  object_right: 1
+  object_width_front: 1
+  object_width_behind: 1
+  object_height_high: 0.5
+  object_height_low: 0.9
+
+  sbox1_length: 2
+  sbox1_front: 1
+  sbox1_behind: 1
+  sbox1_high: 0.9
+  sbox1_low: 0.5
+
+  # sbox1_length: 1
+  # sbox1_front: 0.5
+  # sbox1_behind: 0.5
+  # sbox1_high: 0.5
+  # sbox1_low: 0.3
+
+  sbox2_length: 1
+  sbox2_front: 0.5
+  sbox2_behind: 0.5
+  sbox2_high: 1.0
+  sbox2_low: 1.0
+
+
+  # sbox2_length: 0.6
+  # sbox2_front: 0.3
+  # sbox2_behind: 0.3
+  # sbox2_high: 0.5
+  # sbox2_low: 0.5
+
+  person_height: 1.78
+  person_width: 0.3
+
+  # person_height: 0.25
+  # person_width: 0.4
+
+  # # car param
+  # object_length: 1.5
+  # object_left: 1.0
+  # object_right: 0.5
+  # object_width_front: 0.75
+  # object_width_behind: 0.75
+  # object_height_high: 0.5
+  # object_height_low: 0.6
+
+  p_gimbal2lidar: [0.1, 0, -0.05]
+  p_mocap2world: [9.40770703125, -0.6823565063476562, 0]
+
+# camera:
+#   cam_fx: 387.88592529296875
+#   cam_fy: 387.88592529296875
+#   cam_cx: 322.77301025390625
+#   cam_cy: 233.5047607421875
+camera:
+  cam_fx: 605.4744873046875
+  cam_fy: 605.4744873046875
+  cam_cx: 327.42205810546875
+  cam_cy: 242.27276611328125
+
+ekf:
+  ekf_pred_times_thr: 200
+  ekf_frequence:  100
+
+  p_noise_prediction: 0.0001
+  v_noise_prediction: 0.0001
+  noise_observation:  0.05
+  p_prior_var:  0.1
+  v_prior_var:  5.0

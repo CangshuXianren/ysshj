@@ -1,0 +1,37 @@
+<launch>
+    <arg name="send_port_Remote" default="8021"/>
+    <arg name="receive_port_Remote" default="20033"/>
+    <arg name="send_port_vehicle" default="8021"/>
+    <arg name="receive_port_vehicle" default="40021"/>
+    <arg name="server_ip_Remote" default="192.2.2.31"/>
+    <arg name="client_ip_Remote" default="192.2.2.40"/>
+    <arg name="server_ip_vehicle" default="192.2.2.31"/>
+    <arg name="client_ip_vehicle" default="192.2.2.22"/>
+    <arg name="udp_vehicle_print" default="true"/>
+    <arg name="udp_Remote_print" default="false"/>
+    <arg name="ros_rate_Remote" default="100"/>
+    <arg name="ros_rate_vehicle" default="100"/>
+    <arg name="chassis_power_on" default="true"/>
+
+
+    <node pkg="api_fyy" type="rosUdpBridge" name="rosUdpBridge" output="screen" required="true">
+      <param name="send_port_vehicle" type="int" value="$(arg send_port_vehicle)" />
+      <param name="receive_port_vehicle" type="int" value="$(arg receive_port_vehicle)" />
+      <param name="server_ip_vehicle" type="string" value="$(arg server_ip_vehicle)" />
+      <param name="client_ip_vehicle" type="string" value="$(arg client_ip_vehicle)" />
+      <param name="udp_vehicle_print" type="bool" value="$(arg udp_vehicle_print)" />
+      <param name="ros_rate_vehicle" type="int" value="$(arg ros_rate_vehicle)" />
+
+      <param name="send_port_Remote" type="int" value="$(arg send_port_Remote)" />
+      <param name="receive_port_Remote" type="int" value="$(arg receive_port_Remote)" />
+      <param name="server_ip_Remote" type="string" value="$(arg server_ip_Remote)" />
+      <param name="client_ip_Remote" type="string" value="$(arg client_ip_Remote)" />
+      <param name="udp_Remote_print" type="bool" value="$(arg udp_Remote_print)" />
+      <param name="ros_rate_Remote" type="int" value="$(arg ros_rate_Remote)" />
+      <param name="chassis_power_on" type="bool" value="$(arg chassis_power_on)" />
+    </node>
+
+
+
+</launch>
+

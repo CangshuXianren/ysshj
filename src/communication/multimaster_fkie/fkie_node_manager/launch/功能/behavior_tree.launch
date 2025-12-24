@@ -1,0 +1,48 @@
+<launch>
+ <!--  <include file="$(find py_trees_ros)/launch/mock_robot.launch"/>-->
+<!--  <node pkg="rqt_reconfigure" name="rqt_reconfigure" type="rqt_reconfigure"/> -->
+<!--  <node pkg="rqt_py_trees" name="rqt_py_trees" type="rqt_py_trees"/> -->
+
+  <include file="$(find fkie_node_manager)/launch/功能/demo_capabilities.launch"/>
+  <arg name="ROBOT_NAME" default="foobar"/>
+
+  <node pkg="py_trees_ros" name="move_base" type="mock_component" args="move_base.MoveBase">
+      <param name="duration" value="5" />
+      <param name="capability_group" value="Base"/>
+  </node>
+
+  <node pkg="py_trees_ros" name="dock"      type="mock_component" args="dock.Dock">
+        <param name="capability_group" value="Base"/>
+  </node>
+
+
+  <node pkg="py_trees_ros" name="rotate"    type="mock_component" args="rotate.Rotate">
+        <param name="capability_group" value="Base"/>
+  </node>
+
+
+  <node pkg="py_trees_ros" name="battery"   type="mock_battery">
+        <param name="capability_group" value="Base"/>
+  </node>
+
+
+  <node pkg="py_trees_ros" name="led_strip" type="mock_led_strip">
+        <param name="capability_group" value="Base"/>
+        <param name="priority" value="Medium"/>
+  </node>
+
+
+  <node pkg="py_trees_ros" name="safety_sensors"   type="mock_safety_sensors">
+        <param name="capability_group" value="Base"/>
+        <param name="priority" value="Low"/>
+  </node>
+
+
+  <node pkg="py_trees_ros" name="$(arg ROBOT_NAME)" type="tutorial_tree" args="two">
+      <param name="capability_group" value="Management"/>
+      <param name="resource_name" value="AA"/>
+      <param name="resource_name.1" value="BB"/>
+      <param name="priority" value="High"/>
+  </node>
+
+</launch>

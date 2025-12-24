@@ -1,0 +1,5 @@
+<launch>
+
+    <node name="auto_level" pkg="demo_py" type="test_prog_bit.py" output="screen" args="$(find fkie_node_manager)/../scripts/auto.py"/>
+    
+</launch>
